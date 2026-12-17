@@ -1,0 +1,164 @@
+﻿CRM LIFECYCLE ETL - DATA QUALITY REPORT
+Reference date: 2026-11-16
+
+=== leads.csv ===
+Rows: 259, columns: 13
+Exact duplicate rows: 0
+Duplicate ID rows beyond first: 0
+Missing values:
+lead_id          0
+first_name       0
+last_name        0
+email            5
+phone           82
+company          5
+company_size    18
+industry         5
+country          5
+source           0
+lead_status      0
+created_date     0
+owner           87
+
+=== activities.csv ===
+Rows: 963, columns: 4
+Exact duplicate rows: 6
+Duplicate ID rows beyond first: 6
+Missing values:
+activity_id      0
+lead_id          0
+activity_type    0
+activity_date    0
+Orphan records: 6
+
+=== opportunities.csv ===
+Rows: 99, columns: 5
+Exact duplicate rows: 0
+Duplicate ID rows beyond first: 0
+Missing values:
+opp_id        0
+lead_id       0
+stage         0
+amount        0
+close_date    0
+Orphan records: 0
+
+=== orders.csv ===
+Rows: 68, columns: 5
+Exact duplicate rows: 0
+Duplicate ID rows beyond first: 0
+Missing values:
+order_id             0
+lead_id              0
+order_date           0
+amount               0
+contract_end_date    0
+Orphan records: 2
+
+=== tickets.csv ===
+Rows: 82, columns: 5
+Exact duplicate rows: 0
+Duplicate ID rows beyond first: 0
+Missing values:
+ticket_id      0
+lead_id        0
+opened_date    0
+status         0
+severity       0
+Orphan records: 1
+
+=== EMAIL QUALITY ===
+Missing emails: 5
+Invalid non-empty emails: 4
+Duplicate valid email rows beyond first: 10
+
+=== leads.country ===
+country
+India             31
+USA               30
+india             29
+US                27
+UK                26
+United Kingdom    25
+IN                25
+United States     21
+Germany           20
+UAE               20
+                   5
+
+=== leads.lead_status ===
+lead_status
+New             83
+Converted       57
+Qualified       38
+Working         20
+new             12
+Disqualified    11
+qualified        7
+NEW              6
+Lost             5
+QUALIFIED        4
+converted        4
+CONVERTED        3
+working          3
+lost             2
+WORKING          2
+DISQUALIFIED     1
+LOST             1
+
+=== leads.source ===
+source
+Website        48
+Webinar        36
+Partner        36
+Paid Search    35
+Referral       35
+Trade Show     35
+Outbound       34
+
+=== leads.company_size ===
+company_size
+150     29
+650     26
+12      26
+1200    25
+250     25
+3000    23
+400     23
+80      21
+25      20
+40      19
+        18
+10       4
+
+=== activities.activity_type ===
+activity_type
+web_visit       364
+email_open      201
+form_submit     132
+call            114
+meeting          97
+demo_request     55
+
+=== opportunities.stage ===
+stage
+Closed Won       62
+Closed Lost      14
+Qualification     9
+Negotiation       8
+Proposal          6
+
+=== tickets.status ===
+status
+Closed       64
+Open          8
+Pending       7
+Escalated     3
+
+=== tickets.severity ===
+severity
+High      35
+Medium    26
+Low       21
+
+DATA PROFILING COMPLETED SUCCESSFULLY.

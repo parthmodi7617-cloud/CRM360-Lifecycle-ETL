@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+.env
+.env.*
+.streamlit/secrets.toml
+*.zip
+*.log
+*.db-wal
+*.db-shm
+.pipeline.lock
+.crm-stage-*/

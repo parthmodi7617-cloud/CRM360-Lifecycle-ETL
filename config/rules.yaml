@@ -1,0 +1,18 @@
+version: '2.0'
+reference_date: '2026-11-16'
+renewal_days: 30
+urgent_renewal_days: 7
+onboarding_days: 30
+dormant_days: 90
+activity_window_days: 90
+enterprise_min_employees: 500
+mql_threshold: 30
+sql_threshold: 60
+score_cap: 100
+activity_weights:
+  web_visit: 2
+  email_open: 3
+  form_submit: 10
+  call: 12
+  meeting: 20
+  demo_request: 25

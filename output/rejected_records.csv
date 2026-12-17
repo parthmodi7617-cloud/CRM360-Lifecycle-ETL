@@ -1,0 +1,20 @@
+table,record_id,reason,raw,source_row
+activities,A00948,orphan or rejected parent,"{""activity_id"": ""A00948"", ""lead_id"": ""L7771"", ""activity_type"": ""web_visit"", ""activity_date"": ""2026-10-23""}",949
+activities,A00949,orphan or rejected parent,"{""activity_id"": ""A00949"", ""lead_id"": ""L7772"", ""activity_type"": ""web_visit"", ""activity_date"": ""2026-11-11""}",950
+activities,A00950,orphan or rejected parent,"{""activity_id"": ""A00950"", ""lead_id"": ""L7773"", ""activity_type"": ""web_visit"", ""activity_date"": ""2026-10-30""}",951
+activities,A00951,orphan or rejected parent,"{""activity_id"": ""A00951"", ""lead_id"": ""L7774"", ""activity_type"": ""web_visit"", ""activity_date"": ""2026-10-22""}",952
+activities,A00952,orphan or rejected parent,"{""activity_id"": ""A00952"", ""lead_id"": ""L7775"", ""activity_type"": ""web_visit"", ""activity_date"": ""2026-11-01""}",953
+activities,A00953,orphan or rejected parent,"{""activity_id"": ""A00953"", ""lead_id"": ""L7776"", ""activity_type"": ""web_visit"", ""activity_date"": ""2026-10-23""}",954
+activities,A00954,future activity,"{""activity_id"": ""A00954"", ""lead_id"": ""L0189"", ""activity_type"": ""demo_request"", ""activity_date"": ""2026-12-23""}",955
+activities,A00955,future activity,"{""activity_id"": ""A00955"", ""lead_id"": ""L0072"", ""activity_type"": ""demo_request"", ""activity_date"": ""2026-12-01""}",956
+activities,A00956,future activity,"{""activity_id"": ""A00956"", ""lead_id"": ""L0166"", ""activity_type"": ""demo_request"", ""activity_date"": ""2026-12-18""}",957
+activities,A00957,future activity,"{""activity_id"": ""A00957"", ""lead_id"": ""L0023"", ""activity_type"": ""demo_request"", ""activity_date"": ""2026-11-26""}",958
+activities,A00586,duplicate primary key,"{""activity_id"": ""A00586"", ""lead_id"": ""L0145"", ""activity_type"": ""web_visit"", ""activity_date"": ""2026-11-15""}",959
+activities,A00646,duplicate primary key,"{""activity_id"": ""A00646"", ""lead_id"": ""L0162"", ""activity_type"": ""meeting"", ""activity_date"": ""2026-10-06""}",960
+activities,A00816,duplicate primary key,"{""activity_id"": ""A00816"", ""lead_id"": ""L0210"", ""activity_type"": ""call"", ""activity_date"": ""2026-05-14""}",961
+activities,A00791,duplicate primary key,"{""activity_id"": ""A00791"", ""lead_id"": ""L0205"", ""activity_type"": ""demo_request"", ""activity_date"": ""06-Nov-2026""}",962
+activities,A00725,duplicate primary key,"{""activity_id"": ""A00725"", ""lead_id"": ""L0185"", ""activity_type"": ""web_visit"", ""activity_date"": ""2026-11-15""}",963
+activities,A00317,duplicate primary key,"{""activity_id"": ""A00317"", ""lead_id"": ""L0081"", ""activity_type"": ""demo_request"", ""activity_date"": ""2026-11-15""}",964
+orders,O00067,orphan or rejected parent,"{""order_id"": ""O00067"", ""lead_id"": ""L7771"", ""order_date"": ""2026-09-28"", ""amount"": ""9000"", ""contract_end_date"": ""2027-09-12""}",68
+orders,O00068,orphan or rejected parent,"{""order_id"": ""O00068"", ""lead_id"": ""L7772"", ""order_date"": ""2026-10-12"", ""amount"": ""$9,000"", ""contract_end_date"": ""2027-09-12""}",69
+tickets,T00082,orphan or rejected parent,"{""ticket_id"": ""T00082"", ""lead_id"": ""L7773"", ""opened_date"": ""2026-11-12"", ""status"": ""Open"", ""severity"": ""High""}",83
