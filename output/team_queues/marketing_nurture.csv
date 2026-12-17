@@ -73,11 +73,6 @@ L0140,Chloe,Fox,chloe.fox@summit-mobility-74.example.com,,Summit Mobility 74,120
 L0160,Arjun,Khan,arjun.khan@cedar-labs-84.example.com,+919831212832,Cedar Labs 84,3000.0,Healthcare,India,Outbound,New,2026-10-02,s.ali,Subscriber,Marketing Nurture,P3,No higher rule matched; score=2,2,0.0,,False,0,0,True
 L0161,Lucas,Khan,lucas.khan@summit-health-17.example.com,9805555372,Summit Health 17,40.0,Healthcare,India,Referral,New,2026-11-01,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=2,2,0.0,,False,0,0,True
 L0204,Chloe,Kapoor,chloe.kapoor@zen-logistics-34.example.com,,Zen Logistics 34,40.0,Education,India,Referral,New,2026-10-22,a.rao,Subscriber,Marketing Nurture,P3,No higher rule matched; score=2,2,0.0,,False,0,0,True
-L8000,Anon,Visitor0,,,,,,,Website,New,2026-11-09,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=2; company size unknown,2,0.0,,False,0,0,True
-L8001,Anon,Visitor1,,,,,,,Website,New,2026-10-31,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=2; company size unknown,2,0.0,,False,0,0,True
-L8002,Anon,Visitor2,,,,,,,Website,New,2026-11-04,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=2; company size unknown,2,0.0,,False,0,0,True
-L8003,Anon,Visitor3,,,,,,,Website,New,2026-11-02,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=2; company size unknown,2,0.0,,False,0,0,True
-L8004,Anon,Visitor4,,,,,,,Website,New,2026-10-28,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=2; company size unknown,2,0.0,,False,0,0,True
 L0002,Priya,Fox,priya.fox@summit-finance-27.example.com,+919877834855,Summit Finance 27,150.0,Retail,United States,Website,New,2026-11-11,m.chen,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True
 L0004,Omar,Costa,omar.costa@summit-systems-21.example.com,2395558711,Summit Systems 21,25.0,Retail,United States,Referral,New,2026-10-13,k.dsouza,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True
 L0011,Liam,Costa,liam.costa@bright-works-24.example.com,5885556363,Bright Works 24,12.0,Financial Services,United Kingdom,Referral,New,2026-09-19,m.chen,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True
@@ -116,7 +111,3 @@ L0231,Hana,Walker,hana.walker@nova-mobility-79.example.com,5095552435,Nova Mobil
 L0235,Olivia,Rossi,olivia.rossi@bright-studio-78.example.com,+919816767531,Bright Studio 78,25.0,Manufacturing,United Arab Emirates,Outbound,New,2026-10-29,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True
 L0236,Sofia,Brown,sofia.brown@apex-labs-94.example.com,,Apex Labs 94,150.0,Software,India,Partner,New,2026-09-26,m.chen,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True
 L0238,Emma,Das,emma.das@pioneer-finance-4.example.com,+919829539994,Pioneer Finance 4,650.0,Financial Services,United Kingdom,Outbound,New,2026-10-21,s.ali,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True
-L8500,Bad,Email0,,,Test Co,10.0,Retail,India,Trade Show,New,2026-09-26,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True
-L8501,Bad,Email1,,,Test Co,10.0,Retail,India,Trade Show,New,2026-10-22,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True
-L8502,Bad,Email2,,,Test Co,10.0,Retail,India,Trade Show,New,2026-10-16,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True
-L8503,Bad,Email3,,,Test Co,10.0,Retail,India,Trade Show,New,2026-09-23,,Subscriber,Marketing Nurture,P3,No higher rule matched; score=0,0,0.0,,False,0,0,True

@@ -1,4 +1,4 @@
-version: '2.0'
+version: '2.2'
 reference_date: '2026-11-16'
 renewal_days: 30
 urgent_renewal_days: 7
@@ -9,6 +9,7 @@ enterprise_min_employees: 500
 mql_threshold: 30
 sql_threshold: 60
 score_cap: 100
+p1_opportunity_stages: [Proposal, Negotiation]
 activity_weights:
   web_visit: 2
   email_open: 3

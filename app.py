@@ -1,94 +1,328 @@
-import sqlite3,json
+import sqlite3, json
+from contextlib import closing
 from pathlib import Path
 from datetime import date
 import pandas as pd
 import streamlit as st
 import plotly.express as px
 import yaml
-from src.pipeline import route,TEAMS
-ROOT=Path(__file__).parent
-st.set_page_config(page_title='CRM360',page_icon='◈',layout='wide')
-st.markdown("""<style>
+from src.pipeline import route, TEAMS
+
+ROOT = Path(__file__).parent
+st.set_page_config(page_title="CRM360", page_icon="◈", layout="wide")
+st.markdown(
+    """<style>
 .block-container {padding-top:2.5rem;max-width:1500px}
 [data-testid="stSidebar"] {border-right:1px solid #334155}
 [data-testid="stMetric"] {background:rgba(100,116,139,.12);border:1px solid rgba(100,116,139,.35);border-radius:16px;padding:20px;min-height:115px}
 [data-testid="stMetricValue"] {font-weight:700;letter-spacing:-1px}
 .stPlotlyChart {border:1px solid rgba(100,116,139,.25);border-radius:14px;padding:8px}
-</style>""",unsafe_allow_html=True)
-st.sidebar.title('◈ CRM360')
-st.sidebar.caption('CUSTOMER INTELLIGENCE / OPERATIONS')
-if not (ROOT/'output/crm.db').exists(): st.error('Run python -m src.pipeline first'); st.stop()
-with sqlite3.connect(ROOT/'output/crm.db') as db:
-    d=pd.read_sql_query('SELECT * FROM lifecycle',db)
-    tables={k:pd.read_sql_query('SELECT * FROM '+k,db) for k in ['leads','activities','orders','opportunities','tickets']}
-    audit=pd.read_sql_query('SELECT * FROM audit',db); rejects=pd.read_sql_query('SELECT * FROM rejects',db); snapshots=pd.read_sql_query('SELECT * FROM snapshots',db)
-log=json.loads((ROOT/'output/pipeline.log').read_text()); c=yaml.safe_load((ROOT/'config/rules.yaml').read_text()); today=date.fromisoformat(log['reference_date'])
+</style>""",
+    unsafe_allow_html=True,
+)
+st.sidebar.title("◈ CRM360")
+st.sidebar.caption("CUSTOMER INTELLIGENCE / OPERATIONS")
+if not (ROOT / "output/crm.db").exists():
+    st.error("Run python -m src.pipeline first")
+    st.stop()
+with closing(sqlite3.connect(ROOT / "output/crm.db")) as db:
+    d = pd.read_sql_query("SELECT * FROM lifecycle", db)
+    tables = {
+        k: pd.read_sql_query("SELECT * FROM " + k, db)
+        for k in ["leads", "activities", "orders", "opportunities", "tickets"]
+    }
+    audit = pd.read_sql_query("SELECT * FROM audit", db)
+    rejects = pd.read_sql_query("SELECT * FROM rejects", db)
+    snapshots = pd.read_sql_query("SELECT * FROM snapshots", db)
+log = json.loads((ROOT / "output/pipeline.log").read_text(encoding="utf-8"))
+c = yaml.safe_load((ROOT / "config/rules.yaml").read_text(encoding="utf-8"))
+today = date.fromisoformat(log["reference_date"])
 st.caption(f'As of {today} • Rule fingerprint {log["rule_version"]} • Local data only')
-pages={'Overview':'Executive command centre','Team queues':'Team workspaces','Customer 360':'Customer intelligence','Revenue radar':'Revenue protection','Rule simulator':'Business rule laboratory','Data quality':'Data quality centre','Pipeline health':'Pipeline monitor','History':'Historical snapshots','Decision lab':'Decision intelligence lab'}
-icons=['◈','▤','◎','↗','⚙','◇','⚡','◷','✦']
-page=st.sidebar.radio('WORKSPACE',list(pages),format_func=lambda x:icons[list(pages).index(x)]+'  '+x)
+pages = {
+    "Overview": "Executive command centre",
+    "Team queues": "Team workspaces",
+    "Customer 360": "Customer intelligence",
+    "Revenue radar": "Revenue protection",
+    "Rule simulator": "Business rule laboratory",
+    "Data quality": "Data quality centre",
+    "Pipeline health": "Pipeline monitor",
+    "History": "Historical snapshots",
+    "Decision lab": "Decision intelligence lab",
+}
+icons = ["◈", "▤", "◎", "↗", "⚙", "◇", "⚡", "◷", "✦"]
+page = st.sidebar.radio(
+    "WORKSPACE", list(pages), format_func=lambda x: icons[list(pages).index(x)] + "  " + x
+)
 st.sidebar.divider()
-st.sidebar.caption(f'REFERENCE DATE  /  {today}')
-st.sidebar.caption('Local database • Read-only dashboard')
+st.sidebar.caption(f"REFERENCE DATE  /  {today}")
+st.sidebar.caption("Local database • Read-only dashboard")
 st.title(pages[page])
-st.caption('CRM360  /  '+page)
-def chart(fig):
-    fig.update_layout(template='plotly',paper_bgcolor='rgba(0,0,0,0)',plot_bgcolor='rgba(0,0,0,0)',margin=dict(l=15,r=15,t=45,b=20),legend_title_text='',font=dict(color='#94a3b8'),colorway=['#38bdf8','#818cf8','#2dd4bf','#f59e0b','#fb7185','#a78bfa'])
-    fig.update_xaxes(gridcolor='rgba(148,163,184,.15)'); fig.update_yaxes(gridcolor='rgba(148,163,184,.15)')
-    st.plotly_chart(fig,width='stretch')
-colors={'P1':'#fb7185','P2':'#f59e0b','P3':'#2dd4bf'}
+st.caption("CRM360  /  " + page)
 
-def export(frame,name): st.download_button('Download CSV',frame.to_csv(index=False),name+'.csv','text/csv')
-if page=='Overview':
-    for col,label,value in zip(st.columns(4),['Clean leads','Urgent P1','Teams','Lifetime value'],[len(d),sum(d.priority=='P1'),len(TEAMS),f'${d.lifetime_value.sum():,.0f}']): col.metric(label,value)
-    st.subheader('Lifecycle & workload intelligence')
-    left,right=st.columns([1.2,1])
+
+def chart(fig):
+    fig.update_layout(
+        template="plotly",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        margin=dict(l=15, r=15, t=45, b=20),
+        legend_title_text="",
+        font=dict(color="#94a3b8"),
+        colorway=["#38bdf8", "#818cf8", "#2dd4bf", "#f59e0b", "#fb7185", "#a78bfa"],
+    )
+    fig.update_xaxes(gridcolor="rgba(148,163,184,.15)")
+    fig.update_yaxes(gridcolor="rgba(148,163,184,.15)")
+    st.plotly_chart(fig, width="stretch")
+
+
+colors = {"P1": "#fb7185", "P2": "#f59e0b", "P3": "#2dd4bf"}
+
+
+def export(frame, name):
+    st.download_button("Download CSV", frame.to_csv(index=False), name + ".csv", "text/csv")
+
+
+if page == "Overview":
+    for col, label, value in zip(
+        st.columns(4),
+        ["Clean leads", "Urgent P1", "Teams", "Lifetime value"],
+        [len(d), sum(d.priority == "P1"), len(TEAMS), f"${d.lifetime_value.sum():,.0f}"],
+    ):
+        col.metric(label, value)
+    st.subheader("Lifecycle & workload intelligence")
+    left, right = st.columns([1.2, 1])
     with left:
-        counts=d.lifecycle_stage.value_counts().rename_axis('stage').reset_index(name='count')
-        chart(px.bar(counts,x='count',y='stage',orientation='h',color='stage',title='Lifecycle distribution').update_layout(showlegend=False,yaxis={'categoryorder':'total ascending'}))
+        counts = d.lifecycle_stage.value_counts().rename_axis("stage").reset_index(name="count")
+        chart(
+            px.bar(
+                counts,
+                x="count",
+                y="stage",
+                orientation="h",
+                color="stage",
+                title="Lifecycle distribution",
+            ).update_layout(showlegend=False, yaxis={"categoryorder": "total ascending"})
+        )
     with right:
-        chart(px.pie(d,names='priority',hole=.65,color='priority',color_discrete_map=colors,title='Priority mix'))
-    workload=pd.crosstab(d.team,d.priority).reindex(index=TEAMS,columns=['P1','P2','P3'],fill_value=0)
-    chart(px.imshow(workload,text_auto=True,aspect='auto',color_continuous_scale='Blues',title='Team workload heatmap'))
-    st.subheader('Smart action centre')
-    urgent=d[d.priority=='P1'].sort_values(['lifetime_value','score'],ascending=False)
-    st.caption('Urgent records ordered by historical purchase value and engagement; routing reasons are generated by the ETL engine.')
-    st.dataframe(urgent[['lead_id','first_name','team','lifecycle_stage','score','lifetime_value','reason']],hide_index=True,width='stretch')
-    export(urgent,'urgent_actions')
-elif page=='Team queues':
-    team=st.selectbox('Team',TEAMS); priority=st.multiselect('Priority',['P1','P2','P3'],default=['P1','P2','P3']); q=d[(d.team==team)&d.priority.isin(priority)].sort_values(['priority','score'],ascending=[True,False]); search=st.text_input('Search customer or company'); q=q[q.astype(str).apply(lambda col:col.str.contains(search,case=False,regex=False)).any(axis=1)] if search else q; st.metric('Matching assignments',len(q)); st.dataframe(q,hide_index=True,width='stretch'); export(q,'queue')
-elif page=='Customer 360':
-    key=st.selectbox('Customer',d.lead_id,format_func=lambda k:k+' — '+str(d.loc[d.lead_id==k,'first_name'].iloc[0])); row=d[d.lead_id==key]; r=row.iloc[0]; st.subheader(str(r.first_name)+' '+str(r.last_name)); cols=st.columns(4); cols[0].metric('Lifecycle',r.lifecycle_stage); cols[1].metric('Priority',r.priority); cols[2].metric('Engagement',r.score); cols[3].metric('Purchase value',f'${r.lifetime_value:,.0f}'); st.info(str(r.team)+' — '+str(r.reason)); st.dataframe(row.T); events=[]
-    for k,field in [('activities','activity_date'),('orders','order_date'),('opportunities','close_date'),('tickets','opened_date')]:
-        q=tables[k][tables[k].lead_id==key]; st.subheader(k.title()); st.dataframe(q)
-        for r in q.to_dict('records'): events.append({'date':r[field],'type':k,'detail':str(r)})
+        chart(
+            px.pie(
+                d,
+                names="priority",
+                hole=0.65,
+                color="priority",
+                color_discrete_map=colors,
+                title="Priority mix",
+            )
+        )
+    workload = pd.crosstab(d.team, d.priority).reindex(
+        index=TEAMS, columns=["P1", "P2", "P3"], fill_value=0
+    )
+    chart(
+        px.imshow(
+            workload,
+            text_auto=True,
+            aspect="auto",
+            color_continuous_scale="Blues",
+            title="Team workload heatmap",
+        )
+    )
+    st.subheader("Smart action centre")
+    urgent = d[d.priority == "P1"].sort_values(["lifetime_value", "score"], ascending=False)
+    st.caption(
+        "Urgent records ordered by historical purchase value and engagement; routing reasons are generated by the ETL engine."
+    )
+    st.dataframe(
+        urgent[
+            [
+                "lead_id",
+                "first_name",
+                "team",
+                "lifecycle_stage",
+                "score",
+                "lifetime_value",
+                "reason",
+            ]
+        ],
+        hide_index=True,
+        width="stretch",
+    )
+    export(urgent, "urgent_actions")
+elif page == "Team queues":
+    team = st.selectbox("Team", TEAMS)
+    priority = st.multiselect("Priority", ["P1", "P2", "P3"], default=["P1", "P2", "P3"])
+    q = d[(d.team == team) & d.priority.isin(priority)].sort_values(
+        ["priority", "score"], ascending=[True, False]
+    )
+    search = st.text_input("Search customer or company")
+    q = (
+        q[
+            q.astype(str)
+            .apply(lambda col: col.str.contains(search, case=False, regex=False))
+            .any(axis=1)
+        ]
+        if search
+        else q
+    )
+    st.metric("Matching assignments", len(q))
+    st.dataframe(q, hide_index=True, width="stretch")
+    export(q, "queue")
+elif page == "Customer 360":
+    key = st.selectbox(
+        "Customer",
+        d.lead_id,
+        format_func=lambda k: k + " — " + str(d.loc[d.lead_id == k, "first_name"].iloc[0]),
+    )
+    row = d[d.lead_id == key]
+    r = row.iloc[0]
+    st.subheader(str(r.first_name) + " " + str(r.last_name))
+    cols = st.columns(4)
+    cols[0].metric("Lifecycle", r.lifecycle_stage)
+    cols[1].metric("Priority", r.priority)
+    cols[2].metric("Engagement", r.score)
+    cols[3].metric("Purchase value", f"${r.lifetime_value:,.0f}")
+    st.info(str(r.team) + " — " + str(r.reason))
+    st.dataframe(row.T)
+    events = []
+    for k, field in [
+        ("activities", "activity_date"),
+        ("orders", "order_date"),
+        ("opportunities", "close_date"),
+        ("tickets", "opened_date"),
+    ]:
+        q = tables[k][tables[k].lead_id == key]
+        st.subheader(k.title())
+        st.dataframe(q)
+        for r in q.to_dict("records"):
+            events.append({"date": r[field], "type": k, "detail": str(r)})
     if events:
-        st.subheader('Journey timeline'); ev=pd.DataFrame(events).sort_values('date'); chart(px.scatter(ev,x='date',y='type',color='type',hover_data=['detail'],title='Recorded customer events')); st.dataframe(ev,hide_index=True)
-elif page=='Revenue radar':
-    q=d[d.in_renewal_window==1].sort_values('lifetime_value',ascending=False); st.metric('Lifetime value in renewal window',f'${q.lifetime_value.sum():,.2f}'); chart(px.bar(q.sort_values('lifetime_value'),x='lifetime_value',y='lead_id',orientation='h',title='Renewal-window historical purchase value')); st.dataframe(q); st.subheader('High severity unresolved tickets'); st.dataframe(d[d.high_open_tickets>0].sort_values('lifetime_value',ascending=False)); export(q,'renewals')
-elif page=='Rule simulator':
-    for key,label,lo,hi in [('enterprise_min_employees','Enterprise size',100,3000),('renewal_days','Renewal window',7,90),('sql_threshold','SQL threshold',30,100),('dormant_days','Dormancy',30,180)]: c[key]=st.slider(label,lo,hi,int(c[key]))
-    sim=route(tables,today,c); compare=d[['lead_id','team','lifecycle_stage']].merge(sim[['lead_id','team','lifecycle_stage']],on='lead_id',suffixes=('_before','_after')); changed=compare[(compare.team_before!=compare.team_after)|(compare.lifecycle_stage_before!=compare.lifecycle_stage_after)]; st.metric('Changed routes',len(changed)); st.dataframe(changed); work=pd.concat([d.team.value_counts().rename('before'),sim.team.value_counts().rename('after')],axis=1).fillna(0).rename_axis('team').reset_index(); chart(px.bar(work.melt(id_vars='team',var_name='scenario',value_name='count'),x='team',y='count',color='scenario',barmode='group',title='Team workload before vs after')); st.dataframe(work); st.caption('Read-only simulation; no database changes.'); export(changed,'simulation')
-elif page=='Data quality':
-    cols=st.columns(2); cols[0].metric('Rejected rows',len(rejects)); cols[1].metric('Audit events',len(audit)); chart(px.bar(rejects.groupby(['reason','table']).size().reset_index(name='count'),x='count',y='reason',color='table',orientation='h',title='Rejection breakdown')); st.subheader('Quarantine records'); st.dataframe(rejects); st.subheader('Cleaning audit trail'); st.dataframe(audit); export(rejects,'rejects'); export(audit,'audit')
-elif page=='Pipeline health':
-    st.metric('Latest run',log.get('status','unknown')); st.metric('Routed records',len(d)); st.metric('Unique routed IDs',d.lead_id.nunique()); st.subheader('Execution audit'); st.json(log)
-elif page=='Decision lab':
-    from src.decision_lab import decisions,horizon
-    actions=decisions(tables,today,c,d)
-    st.caption('Explainable next actions and competing business needs. Advisory only; official ownership is unchanged.')
-    a,b,c1=st.columns(3)
-    a.metric('Service / renewal conflicts',int(actions.service_renewal_conflict.sum()))
-    b.metric('Hidden contract expiry signals',int(actions.renewal_signal_hidden.sum()))
-    c1.metric('Expiring historical order value',f'${actions.expiring_order_value.sum():,.0f}')
-    st.subheader('Next best action register')
-    focus=st.checkbox('Show only competing or hidden renewal signals')
-    view=actions[actions.service_renewal_conflict|actions.renewal_signal_hidden] if focus else actions
-    st.dataframe(view.sort_values(['priority','historical_value'],ascending=[True,False]),hide_index=True,width='stretch'); export(view,'decision_register')
-    st.subheader('Forward workload radar')
-    days=st.slider('Days ahead',1,90,30)
-    changes=horizon(tables,today,c,days)
-    st.metric('Assignments with changed stage, team or priority',len(changes))
-    st.caption('Scenario assumes no new events or contract changes. Not a forecast or a write to the database.')
-    st.dataframe(changes,hide_index=True,width='stretch'); export(changes,'forward_workload')
-else: st.dataframe(snapshots); export(snapshots,'history')
+        st.subheader("Journey timeline")
+        ev = pd.DataFrame(events).sort_values("date")
+        chart(
+            px.scatter(
+                ev,
+                x="date",
+                y="type",
+                color="type",
+                hover_data=["detail"],
+                title="Recorded customer events",
+            )
+        )
+        st.dataframe(ev, hide_index=True)
+elif page == "Revenue radar":
+    q = d[d.in_renewal_window == 1].sort_values("lifetime_value", ascending=False)
+    st.metric("Lifetime value in renewal window", f"${q.lifetime_value.sum():,.2f}")
+    chart(
+        px.bar(
+            q.sort_values("lifetime_value"),
+            x="lifetime_value",
+            y="lead_id",
+            orientation="h",
+            title="Renewal-window historical purchase value",
+        )
+    )
+    st.dataframe(q)
+    st.subheader("High severity unresolved tickets")
+    st.dataframe(d[d.high_open_tickets > 0].sort_values("lifetime_value", ascending=False))
+    export(q, "renewals")
+elif page == "Rule simulator":
+    for key, label, lo, hi in [
+        ("enterprise_min_employees", "Enterprise size", 100, 3000),
+        ("renewal_days", "Renewal window", 7, 90),
+        ("sql_threshold", "SQL threshold", 30, 100),
+        ("dormant_days", "Dormancy", 30, 180),
+    ]:
+        c[key] = st.slider(label, lo, hi, int(c[key]))
+    sim = route(tables, today, c)
+    compare = d[["lead_id", "team", "lifecycle_stage"]].merge(
+        sim[["lead_id", "team", "lifecycle_stage"]], on="lead_id", suffixes=("_before", "_after")
+    )
+    changed = compare[
+        (compare.team_before != compare.team_after)
+        | (compare.lifecycle_stage_before != compare.lifecycle_stage_after)
+    ]
+    st.metric("Changed routes", len(changed))
+    st.dataframe(changed)
+    work = (
+        pd.concat(
+            [d.team.value_counts().rename("before"), sim.team.value_counts().rename("after")],
+            axis=1,
+        )
+        .fillna(0)
+        .rename_axis("team")
+        .reset_index()
+    )
+    chart(
+        px.bar(
+            work.melt(id_vars="team", var_name="scenario", value_name="count"),
+            x="team",
+            y="count",
+            color="scenario",
+            barmode="group",
+            title="Team workload before vs after",
+        )
+    )
+    st.dataframe(work)
+    st.caption("Read-only simulation; no database changes.")
+    export(changed, "simulation")
+elif page == "Data quality":
+    cols = st.columns(2)
+    cols[0].metric("Rejected rows", len(rejects))
+    cols[1].metric("Audit events", len(audit))
+    chart(
+        px.bar(
+            rejects.groupby(["reason", "table"]).size().reset_index(name="count"),
+            x="count",
+            y="reason",
+            color="table",
+            orientation="h",
+            title="Rejection breakdown",
+        )
+    )
+    st.subheader("Quarantine records")
+    st.dataframe(rejects)
+    st.subheader("Cleaning audit trail")
+    st.dataframe(audit)
+    export(rejects, "rejects")
+    export(audit, "audit")
+elif page == "Pipeline health":
+    st.metric("Latest run", log.get("status", "unknown"))
+    st.metric("Routed records", len(d))
+    st.metric("Unique routed IDs", d.lead_id.nunique())
+    st.subheader("Execution audit")
+    st.json(log)
+elif page == "Decision lab":
+    from src.decision_lab import decisions, horizon
+
+    actions = decisions(tables, today, c, d)
+    st.caption(
+        "Explainable next actions and competing business needs. Advisory only; official ownership is unchanged."
+    )
+    a, b, c1 = st.columns(3)
+    a.metric("Service / renewal conflicts", int(actions.service_renewal_conflict.sum()))
+    b.metric("Hidden contract expiry signals", int(actions.renewal_signal_hidden.sum()))
+    c1.metric("Expiring historical order value", f"${actions.expiring_order_value.sum():,.0f}")
+    st.subheader("Next best action register")
+    focus = st.checkbox("Show only competing or hidden renewal signals")
+    view = (
+        actions[actions.service_renewal_conflict | actions.renewal_signal_hidden]
+        if focus
+        else actions
+    )
+    st.dataframe(
+        view.sort_values(["priority", "historical_value"], ascending=[True, False]),
+        hide_index=True,
+        width="stretch",
+    )
+    export(view, "decision_register")
+    st.subheader("Forward workload radar")
+    days = st.slider("Days ahead", 1, 90, 30)
+    changes = horizon(tables, today, c, days)
+    st.metric("Assignments with changed stage, team or priority", len(changes))
+    st.caption(
+        "Scenario assumes no new events or contract changes. Not a forecast or a write to the database."
+    )
+    st.dataframe(changes, hide_index=True, width="stretch")
+    export(changes, "forward_workload")
+else:
+    st.dataframe(snapshots)
+    export(snapshots, "history")

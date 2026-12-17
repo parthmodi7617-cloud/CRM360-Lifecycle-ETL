@@ -249,15 +249,15 @@ leads,248,L9006,L0133,merged,merged into L0133
 leads,249,L9007,L0150,merged,merged into L0150
 leads,250,L9008,L0050,merged,merged into L0050
 leads,251,L9009,L0211,merged,merged into L0211
-leads,252,L8000,L8000,clean,accepted
-leads,253,L8001,L8001,clean,accepted
-leads,254,L8002,L8002,clean,accepted
-leads,255,L8003,L8003,clean,accepted
-leads,256,L8004,L8004,clean,accepted
-leads,257,L8500,L8500,clean,accepted
-leads,258,L8501,L8501,clean,accepted
-leads,259,L8502,L8502,clean,accepted
-leads,260,L8503,L8503,clean,accepted
+leads,252,L8000,,rejected,no contact method
+leads,253,L8001,,rejected,no contact method
+leads,254,L8002,,rejected,no contact method
+leads,255,L8003,,rejected,no contact method
+leads,256,L8004,,rejected,no contact method
+leads,257,L8500,,rejected,no contact method
+leads,258,L8501,,rejected,no contact method
+leads,259,L8502,,rejected,no contact method
+leads,260,L8503,,rejected,no contact method
 activities,2,A00001,L0001,clean,accepted
 activities,3,A00002,L0001,clean,accepted
 activities,4,A00003,L0001,clean,accepted
@@ -1200,11 +1200,11 @@ activities,940,A00939,L0050,clean,accepted
 activities,941,A00940,L0050,clean,accepted
 activities,942,A00941,L0211,clean,accepted
 activities,943,A00942,L0211,clean,accepted
-activities,944,A00943,L8000,clean,accepted
-activities,945,A00944,L8001,clean,accepted
-activities,946,A00945,L8002,clean,accepted
-activities,947,A00946,L8003,clean,accepted
-activities,948,A00947,L8004,clean,accepted
+activities,944,A00943,,rejected,orphan or rejected parent
+activities,945,A00944,,rejected,orphan or rejected parent
+activities,946,A00945,,rejected,orphan or rejected parent
+activities,947,A00946,,rejected,orphan or rejected parent
+activities,948,A00947,,rejected,orphan or rejected parent
 activities,949,A00948,,rejected,orphan or rejected parent
 activities,950,A00949,,rejected,orphan or rejected parent
 activities,951,A00950,,rejected,orphan or rejected parent
